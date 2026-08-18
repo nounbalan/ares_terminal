@@ -1,0 +1,52 @@
+{
+  "name": "ares",
+  "version": "1.0.0",
+  "description": "ARES — Autonomous Reasoning & Execution System",
+  "type": "module",
+  "bin": {
+    "ares": "./dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nounbalan/ares.git"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npm run typecheck && npm run test && npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock": "^3.1105.0",
+    "@aws-sdk/client-bedrock-runtime": "3.1105.0",
+    "build": "^0.1.4",
+    "chalk": "5.3.0",
+    "commander": "12.1.0",
+    "glob": "13.0.6",
+    "ink": "5.1.0",
+    "ink-text-input": "6.0.0",
+    "react": "18.3.1",
+    "run": "^1.5.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.2",
+    "@types/react": "18.3.3",
+    "tsup": "8.3.5",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
